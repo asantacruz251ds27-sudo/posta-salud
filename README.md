@@ -66,3 +66,11 @@ Comando: `php artisan migrate:fresh --seed`
 | admin@posta.test      | administrador   | password   |
 | medico@posta.test     | personal_medico | password   |
 | recepcion@posta.test  | recepcion       | password   |
+
+
+
+### Guía 05 · Autenticación y control de acceso por roles
+- Inicio y cierre de sesión seguro (`SesionController`, regeneración de sesión, `throttle:5,1`).
+- Protección de rutas mediante middleware `auth`, `guest` y middleware personalizado `rol`.
+- Vista personalizada de acceso denegado (`403`) y adaptación de interfaz según rol (`administrador`, `personal_medico`, `recepcion`).
+- Módulo CRUD administrativo de usuarios (`UsuarioController`) con protección de cuenta propia.
