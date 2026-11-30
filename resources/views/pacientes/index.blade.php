@@ -15,7 +15,9 @@
     </form>
 
     <p>
-        <a href="{{ route('pacientes.create') }}" role="button">+ Registrar paciente</a>
+        @if (auth()->user()->tieneRol('administrador', 'recepcion'))
+    <a href="{{ route('pacientes.create') }}" role="button">+ Registrar paciente</a>
+@endif
     </p>
 
     <table>
