@@ -12,7 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 
-#[Fillable(['name', 'email', 'password' , 'rol'])]
+#[Fillable(['name', 'email', 'password', 'rol'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -31,6 +31,23 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public const ROLES = [
+        'administrador'   => 'Administrador',
+        'personal_medico' => 'Personal médico',
+        'recepcion'       => 'Recepción',
+    ];
+
+    public function tieneRol(string ...$roles): bool
+    {
+        return in_array($this->rol, $roles, true);
+    }
+
+    public function nombreRol(): string
+    {
+        return self::ROLES[$this->rol] ?? 'Sin rol';
+    }
+
 
     public function personalMedico(): HasOne
 {
