@@ -19,7 +19,7 @@
                     <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
                     <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
                 @endif
-                <li><a href="#">Citas</a></li>
+                <li><a href="{{ route('citas.index') }}">Citas</a></li>
                 <li><a href="#">Atenciones</a></li>
             </ul>
             <ul>
@@ -35,6 +35,14 @@
     </nav>
 
     <style>
+
+    .est-pendiente  { background: #fbf4e6; color: #8a5a00; }
+    .est-confirmada { background: #e6f2ea; color: #1f6b45; }
+    .est-atendida   { background: #e8f0f8; color: #2d5b8a; }
+    .est-cancelada  { background: #f6e3e3; color: #b3261e; }
+
+
+
     .aviso-ok    { border-left: 6px solid #2f7d52; }
     .aviso-error { border-left: 6px solid #b3261e; }
     .acciones    { display: flex; gap: 1rem; align-items: center; }
@@ -44,11 +52,6 @@
     nav form   { margin: 0; }
     nav button { margin: 0; padding: .35rem .9rem; }
 </style>
-
-    .est-pendiente  { background: #fbf4e6; color: #8a5a00; }
-    .est-confirmada { background: #e6f2ea; color: #1f6b45; }
-    .est-atendida   { background: #e8f0f8; color: #2d5b8a; }
-    .est-cancelada  { background: #f6e3e3; color: #b3261e; }
 
     </header>
     <main class="container">

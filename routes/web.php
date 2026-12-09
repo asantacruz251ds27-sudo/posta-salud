@@ -5,6 +5,7 @@ use App\Http\Controllers\PersonalMedicoController;
 use App\Http\Controllers\SesionController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\CitaController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SesionController::class, 'create'])
@@ -34,18 +35,25 @@ Route::middleware('auth')->group(function () {
         Route::resource('usuarios', UsuarioController::class)
             ->parameters(['usuarios' => 'usuario'])
             ->except(['show']);
+        
     });
 
     // Administrador y recepción
     Route::middleware('rol:administrador,recepcion')->group(function () {
         Route::resource('pacientes', PacienteController::class)
             ->only(['create', 'store', 'edit', 'update']);
+        Route::resource('citas', CitaController::class)
+            ->only(['create', 'store', 'edit', 'update']);
     });
 
+    
+    
     // Cualquier usuario con sesión (va al final)
     Route::resource('pacientes', PacienteController::class)
         ->only(['index', 'show']);
-
-
-    
+    Route::patch('citas/{cita}/estado', [CitaController::class, 'cambiarEstado'])
+        ->name('citas.estado');
+    Route::resource('citas', CitaController::class)
+        ->only(['index', 'show']);
 });
+
