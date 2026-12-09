@@ -3,8 +3,10 @@
 namespace App\Http\Requests;
 
 use App\Models\Cita;
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class CitaRequest extends FormRequest
 {
@@ -51,5 +53,34 @@ class CitaRequest extends FormRequest
             'motivo.required'             => 'Escribe el motivo de la consulta.',
             'motivo.max'                  => 'El motivo no puede pasar de 200 caracteres.',
         ];
+    }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(function (Validator $validator) {
+            if ($validator->errors()->isNotEmpty()) {
+                return;
+            }
+
+            $inicio = Carbon::parse($this->input('fecha_hora'));
+            $fin    = $inicio->copy()->addMinutes(Cita::DURACION_MINUTOS);
+            $actual = $this->route('cita');
+
+            $hayCruce = fn (string $campo, $valor) => Cita::query()
+                ->where($campo, $valor)
+                ->queSeCruzan($inicio, $fin)
+                ->when($actual, fn ($q) => $q->whereKeyNot($actual->getKey()))
+                ->exists();
+
+            if ($hayCruce('personal_medico_id', $this->input('personal_medico_id'))) {
+                $validator->errors()->add('personal_medico_id',
+                    'El profesional ya tiene una cita que se cruza con ese horario.');
+            }
+
+            if ($hayCruce('paciente_id', $this->input('paciente_id'))) {
+                $validator->errors()->add('paciente_id',
+                    'El paciente ya tiene una cita que se cruza con ese horario.');
+            }
+        });
     }
 }
