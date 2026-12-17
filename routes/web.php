@@ -1,12 +1,13 @@
 <?php
 
+use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\AtencionController;
+use App\Http\Controllers\CitaController;
 use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\PersonalMedicoController;
 use App\Http\Controllers\SesionController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsuarioController;
-use App\Http\Controllers\CitaController;
-use App\Http\Controllers\AgendaController;
+use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SesionController::class, 'create'])
@@ -38,7 +39,6 @@ Route::middleware('auth')->group(function () {
         Route::resource('usuarios', UsuarioController::class)
             ->parameters(['usuarios' => 'usuario'])
             ->except(['show']);
-        
     });
 
     // Administrador y recepción
@@ -49,8 +49,13 @@ Route::middleware('auth')->group(function () {
             ->only(['create', 'store', 'edit', 'update']);
     });
 
-    
-    
+    // Administrador y personal médico (registro de atenciones)
+    Route::middleware('rol:administrador,personal_medico')->group(function () {
+        Route::resource('atenciones', AtencionController::class)
+            ->parameters(['atenciones' => 'atencion'])
+            ->only(['create', 'store']);
+    });
+
     // Cualquier usuario con sesión (va al final)
     Route::resource('pacientes', PacienteController::class)
         ->only(['index', 'show']);
@@ -58,5 +63,7 @@ Route::middleware('auth')->group(function () {
         ->name('citas.estado');
     Route::resource('citas', CitaController::class)
         ->only(['index', 'show']);
+    Route::resource('atenciones', AtencionController::class)
+        ->parameters(['atenciones' => 'atencion'])
+        ->only(['index', 'show']);
 });
-

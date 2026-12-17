@@ -36,6 +36,13 @@
                         {{ \App\Models\Cita::ACCIONES[$nuevo] ?? ucfirst($nuevo) }}
                     </button>
                 </form>
+
+                @if ($cita->atencion)
+            <a href="{{ route('atenciones.show', $cita->atencion) }}" role="button">Ver atención</a>
+        @elseif ($cita->esEditable() && auth()->user()->tieneRol('administrador', 'personal_medico'))
+            <a href="{{ route('atenciones.create', ['cita' => $cita->id]) }}" role="button">Registrar atención</a>
+        @endif
+
             @endforeach
         @endcan
 
