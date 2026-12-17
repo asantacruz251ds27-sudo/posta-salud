@@ -6,6 +6,7 @@ use App\Http\Controllers\SesionController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\CitaController;
+use App\Http\Controllers\AgendaController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SesionController::class, 'create'])
@@ -19,6 +20,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/', fn () => view('inicio'))->name('inicio');
     Route::post('/logout', [SesionController::class, 'destroy'])
         ->name('logout');
+
+    Route::get('agenda', [AgendaController::class, 'index'])->name('agenda');
 
     // Solo administrador
     Route::middleware('rol:administrador')->group(function () {

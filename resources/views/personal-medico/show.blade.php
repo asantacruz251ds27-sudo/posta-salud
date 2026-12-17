@@ -67,6 +67,9 @@
         </form>
 
         <a href="{{ route('personal-medico.index') }}">Volver al listado</a>
+    
+        <a href="{{ route('agenda', ['medico' => $medico->id]) }}" role="button">Ver agenda</a>
+    
     </div>
 @endsection
 </div>
