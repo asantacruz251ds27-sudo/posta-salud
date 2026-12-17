@@ -74,3 +74,23 @@ Comando: `php artisan migrate:fresh --seed`
 - Protección de rutas mediante middleware `auth`, `guest` y middleware personalizado `rol`.
 - Vista personalizada de acceso denegado (`403`) y adaptación de interfaz según rol (`administrador`, `personal_medico`, `recepcion`).
 - Módulo CRUD administrativo de usuarios (`UsuarioController`) con protección de cuenta propia.
+
+
+
+
+
+## Módulo Citas y Agenda (Guía 06)
+
+### Matriz de permisos de citas
+| Acción | Administrador | Personal médico | Recepción | RF / RN |
+|--------|---------------|-----------------|-----------|---------|
+| Ver citas (listado y ficha) | ✔ todas | ✔ solo las suyas | ✔ todas | RF13 |
+| Programar y editar citas | ✔ | ✖ | ✔ | RF10, RN02–RN04, RN06 |
+| Confirmar o cancelar | ✔ | ✔ solo las suyas | ✔ | RF12 |
+| Consultar la agenda del día | ✔ cualquier profesional | ✔ la suya | ✔ cualquier profesional | RF13 |
+
+### Reglas de negocio implementadas
+- **RN02**: Turnos fijos de 30 minutos (`08:00` a `11:30`), cálculo automático de `fecha_hora_fin` y validación de cruces con desigualdades estrictas (`<` y `>`).
+- **RN03**: Bloqueo de programación en fechas y horas pasadas usando zona horaria `America/Lima`.
+- **RN04**: Solo se permite asignar personal médico activo (`activo = true`).
+- **RN06**: Ciclo de vida controlado (`pendiente` → `confirmada` / `cancelada`) y bloqueo de edición para citas atendidas o canceladas.
